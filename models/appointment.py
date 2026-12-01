@@ -6,4 +6,11 @@ class Appointment():
         self.date = date
 
     def showInfo(self):
-        pass
+        print(f"""
+        Appointment ID: {self.appointmentID}
+        
+        Doctor: {self.doctor.name} {self.doctor.surname}
+        Patient: {self.patient.name} {self.patient.surname}
+        Date and Time: {self.date}
+        Status: Scheduled
+        """)
