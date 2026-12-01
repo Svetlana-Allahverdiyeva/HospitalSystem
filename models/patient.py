@@ -8,10 +8,18 @@ class Patient(Person):
         self.__medicalHistory = medicalHistory # private
 
     def showInfo(self):
-        pass
+        print(f"""
+        Patient ID: {self.patientID}
+        Name: {self.name} {self.surname}
+        Age: {self.age}
+        Phone: {self.phone}
+        Blood Group: {self._bloodGroup}
+        Medical History: {self.__medicalHistory}
+        """)
 
     def getMedicalHistory(self):
-        pass
+        return self.__medicalHistory
 
-    def updateMedicalHistory(self):
-        pass
+    def updateMedicalHistory(self, newHistory):
+        self.__medicalHistory = newHistory
+        print("Medical history updated successfully.")
