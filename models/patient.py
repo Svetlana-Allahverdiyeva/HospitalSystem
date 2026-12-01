@@ -8,18 +8,22 @@ class Patient(Person):
         self.__medicalHistory = medicalHistory # private
 
     def showInfo(self):
+        super().showInfo()
+        
         print(f"""
         Patient ID: {self.patientID}
-        Name: {self.name} {self.surname}
-        Age: {self.age}
-        Phone: {self.phone}
         Blood Group: {self._bloodGroup}
-        Medical History: {self.__medicalHistory}
+        Medical History: {self.getMedicalHistory()}
         """)
-
+   
     def getMedicalHistory(self):
         return self.__medicalHistory
 
     def updateMedicalHistory(self, newHistory):
+        
+        if not newHistory.strip():
+            print("Medical history cannot be empty!")
+            return
+        
         self.__medicalHistory = newHistory
         print("Medical history updated successfully.")

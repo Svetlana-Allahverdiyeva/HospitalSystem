@@ -8,11 +8,10 @@ class Doctor(Person):
         self.experience = experience
 
     def showInfo(self):
+        super().showInfo()
+        
         print(f"""
         Doctor ID: {self.doctorID}
-        Name: {self.name} {self.surname}
-        Age: {self.age}
-        Phone: {self.phone}
         Specialization: {self.specialization}
         Experience: {self.experience} years
         """)

@@ -48,6 +48,9 @@ class Hospital:
             patient.showInfo()
 
     def createAppointment(self, doctorID, patientID, date):
+        if not date.strip():
+            print("Date cannot be empty!")
+            return
 
         doctor = None
         patient = None
@@ -76,6 +79,13 @@ class Hospital:
             patient,
             date
         )
+        
+        for a in self.appointments:
+            if (a.doctor.doctorID == doctorID
+            and a.patient.patientID == patientID
+            and a.date == date):
+                print("This appointment already exists!")
+                return
 
         self.appointments.append(appointment)
 

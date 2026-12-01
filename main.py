@@ -31,12 +31,36 @@ while True:
 
             name = input("Enter name: ")
             surname = input("Enter surname: ")
+
+            if not name.strip() or not surname.strip():
+                  print("Name and surname cannot be empty!")
+                  continue
+            
             age = int(input("Enter age: "))
+            
+            if age <= 0:
+                  print("Age must be greater than zero!")
+                  continue
+            
             phone = input("Enter phone: ")
+            if not phone.strip():
+                  print("Phone cannot be empty!")
+                  continue
 
             doctorID = int(input("Enter Doctor ID: "))
+            if doctorID <= 0:
+                  print("Doctor ID must be greater than zero!")
+                  continue
+            
             specialization = input("Enter specialization: ")
+            if not specialization.strip():
+                  print("Specialization cannot be empty!")
+                  continue
+            
             experience = int(input("Enter experience: "))
+            if experience < 0:
+                  print("Experience cannot be negative!")
+                  continue
 
             doctor = Doctor(
                 name, surname, age, phone,
@@ -51,12 +75,31 @@ while True:
 
             name = input("Enter name: ")
             surname = input("Enter surname: ")
+
+            if not name.strip() or not surname.strip():
+                  print("Name and surname cannot be empty!")
+                  continue
+            
             age = int(input("Enter age: "))
+            if age <= 0:
+                  print("Age must be greater than zero!")
+                  continue
+            
             phone = input("Enter phone: ")
+            if not phone.strip():
+                  print("Phone cannot be empty!")
+                  continue
 
             patientID = int(input("Enter Patient ID: "))
+            if patientID <= 0:
+                  print("Patient ID must be greater than zero!")
+                  continue
+            
             bloodGroup = input("Enter blood group: ")
             medicalHistory = input("Enter medical history: ")
+            if not medicalHistory.strip():
+                  print("Medical history cannot be empty!")
+                  continue
 
             patient = Patient(
                 name, surname, age, phone,
@@ -81,6 +124,9 @@ while True:
             patientID = int(input("Enter Patient ID: "))
 
             date = input("Enter date and time: ")
+            if not date.strip():
+                 print("Date cannot be empty!")
+                 continue
 
             hospital.createAppointment(
                 doctorID, patientID, date
