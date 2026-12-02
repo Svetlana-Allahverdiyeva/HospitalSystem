@@ -9,6 +9,6 @@ class Person:
         print(f"""
         Name: {self.name}
         Surname: {self.surname}
-        Age: {self.age}
-        Phone: {self.phone}
+        Age: {self._age}
+        Phone: {self._phone}
         """)
